@@ -1,7 +1,7 @@
 /* مخطط التسجيل الذكي: عامل الخدمة
    الصفحة والشعب: من الشبكة أولاً دائماً (فلا يعلق أحد على نسخة قديمة)، ومن النسخة المحفوظة فقط إن انقطع الاتصال.
    الأيقونات والخط: من المحفوظ، وتُحدَّث في الخلفية. */
-const V = 'ku-v2';
+const V = 'ku-v3';
 const CORE = ['./', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

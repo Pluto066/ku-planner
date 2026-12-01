@@ -462,6 +462,18 @@ footer.ft{margin:20px 0 0;padding:16px 14px 20px;border-top:1px solid var(--ln);
 .ft-tg svg{width:16px;height:16px}
 .ft-in{margin-inline-start:8px;font-family:inherit;cursor:pointer}
 @media (max-width:420px){.ft-in{margin:8px 0 0}}
+.ntc{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border-radius:var(--r2);font-size:14.5px;line-height:1.7;
+ background:color-mix(in srgb,var(--ac) 8%,var(--sf));border:1px solid color-mix(in srgb,var(--ac) 25%,transparent);color:var(--ink);animation:ntcIn .4s var(--ez) both}
+.ntc[hidden]{display:none}
+.ntc>i{flex:none;font-style:normal;font-size:17px;line-height:1.5}
+.ntc>p{flex:1;margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.ntc>p a{color:var(--ac);font-weight:700}
+.ntc>button{flex:none;width:30px;height:30px;min-height:0;padding:0;margin:-3px -4px -3px 0;border-radius:50%;border:0;background:transparent;color:var(--mu);font-size:18px;line-height:1}
+.ntc>button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.ntc.warn{background:var(--wrb);border-color:color-mix(in srgb,var(--wr) 35%,transparent)}
+.ntc.urgent{background:#b42318;border-color:#b42318;color:#fff}.ntc.urgent>button{color:#fff}.ntc.urgent>p a{color:#fff}
+@keyframes ntcIn{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.ntc{animation:none}}
 /* ===== تجريبي ===== */
 .lab{margin:14px 0 4px;padding:13px 15px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--ac) 45%,transparent);background:color-mix(in srgb,var(--ac) 4%,var(--sf))}
 .lab>b{display:block;font-size:14.5px}.lab>b small{font-weight:500;color:var(--mu);font-size:12px;margin-inline-start:6px}
@@ -931,6 +943,7 @@ footer.ft{margin:20px 0 0;padding:16px 14px 20px;border-top:1px solid var(--ln);
  <button data-go="4" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.9-3.9"/></svg><span>التصفح</span></button>
  <button data-go="3" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3M14 14h2"/></svg><span>جدولي</span><i id="tc"></i></button>
 </nav>
+<div id="ntc" class="ntc" role="status" hidden></div>
 <div id="stale" class="msg e stale" role="status" hidden></div>
 <div id="imp" class="msg imp" role="status" hidden></div>
 <div id="inst" class="msg inst" hidden><img src="icon-192.png" alt="" width="40" height="40"><div><b>ثبّته على شاشتك الرئيسية</b><span>يفتح كتطبيق بلمسة، ويعمل حتى دون إنترنت بآخر شعب حُمّلت.</span><div class="in-a"><button type="button" class="p" data-ins>ثبّت التطبيق</button><button type="button" class="lnk" data-insx>ليس الآن</button></div></div></div>
@@ -1362,6 +1375,21 @@ function loadSecs(again){LASTF=Date.now();return fetch('sections.json?'+Date.now
 loadSecs();
 /* التطبيق المثبّت قد يبقى مفتوحاً أياماً: نفحص الشعب عند العودة إليه بعد نصف ساعة */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&SECS.length&&Date.now()-LASTF>18e5)loadSecs(1)});
+
+/* ===== site.json: رسالة المشرف للطلاب + عدّاد الزيارات، يكتبهما تطبيق المشرف في المستودع (لا سيرفر) ===== */
+let SITEAT=0,GCON=false;
+function siteCfg(){SITEAT=Date.now();fetch('site.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{j=j||{};showNtc(j.notice);gcLoad(j.gc)}).catch(()=>{})}
+function showNtc(n){const b=$('ntc');let off=!n||!n.text||(n.until&&Date.parse(n.until)<Date.now());
+ try{if(!off&&n.id&&localStorage.getItem('kuNtc')==n.id)off=true}catch(e){}
+ if(off){b.hidden=true;return}
+ const k=n.kind=='urgent'?'urgent':n.kind=='warn'?'warn':'';b.className='ntc '+k;
+ const txt=esc(String(n.text)).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">افتح الرابط ↗</a>`);
+ b.innerHTML=`<i aria-hidden="true">${k=='urgent'?'⚠️':k=='warn'?'📌':'📣'}</i><p>${txt}</p>${n.close===false?'':'<button type="button" data-ntcx aria-label="إغلاق الرسالة">×</button>'}`;
+ b.dataset.id=n.id||'';b.hidden=false}
+function gcLoad(c){if(GCON||!c||!/^[a-z0-9-]{2,50}$/.test(c))return;GCON=true;const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+c+'.goatcounter.com/count';document.head.appendChild(s)}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-ntcx]');if(!t)return;const b=$('ntc');try{localStorage.setItem('kuNtc',b.dataset.id)}catch(x){}b.hidden=true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&Date.now()-SITEAT>6e5)siteCfg()});
+siteCfg();
 
 /* ===== التثبيت كتطبيق ===== */
 /* داخل تطبيق أندرويد (KuApp): لا تثبيت، والحفظ والطباعة والنسخ عبر التطبيق */

@@ -1,7 +1,7 @@
 /* مخطط التسجيل الذكي: عامل الخدمة
    الصفحة والشعب: من الشبكة أولاً دائماً (فلا يعلق أحد على نسخة قديمة)، ومن النسخة المحفوظة فقط إن انقطع الاتصال.
    الأيقونات والخط: من المحفوظ، وتُحدَّث في الخلفية. */
-const V = 'ku-v1';
+const V = 'ku-v2';
 const CORE = ['./', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -45,6 +45,7 @@ self.addEventListener('fetch', e => {
   if (u.origin === location.origin) {
     if (q.mode === 'navigate') return e.respondWith(netFirst(e, './', 4000));
     if (u.pathname.endsWith('/sections.json')) return e.respondWith(netFirst(e, 'sections.json', 8000));
+    if (u.pathname.endsWith('/site.json')) return;   // رسالة المشرف: من الشبكة دائماً
     if (/\.(png|svg|json)$/.test(u.pathname)) return e.respondWith(cacheFirst(e));
     return; // bm.js وغيره: من الشبكة كالمعتاد
   }

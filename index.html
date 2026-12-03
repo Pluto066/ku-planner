@@ -118,11 +118,7 @@ b,strong{font-weight:600}
 #th svg,#hlp svg{width:16px;height:16px}
 #hlp svg{width:19px;height:19px}
 
-/* التخصص وحالة الشعب في سطر واحد: القائمة تأخذ الباقي، ولا تنزل لسطر جديد إلا إن ضاق عن 7em */
-.hmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;min-width:0;container-type:inline-size}
-.hmeta select{flex:1 1 7em;min-width:0;text-overflow:ellipsis}
-.hmeta .fresh{flex:0 0 auto}
-@container (max-width:315px){.fresh .frw{display:none}}
+.hmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0}
 .hero select{font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:0 34px 0 14px;max-width:100%;
  color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:13px;
  appearance:none;cursor:pointer;transition:background .2s;
@@ -542,7 +538,6 @@ footer.ft{margin:20px 0 0;padding:16px 14px 20px;border-top:1px solid var(--ln);
  main{padding:10px 12px 100px}
  .hero{padding:16px 16px 18px;border-radius:22px}
  .hero h1{font-size:20px}.brand p{font-size:12px}
- .hmeta{gap:6px}.hero select{font-size:13.5px;padding:0 30px 0 11px;background-position:left 9px center}.fresh{padding:0 10px;font-size:12px}
  .bmk{width:38px;height:38px;border-radius:12px}.bmk svg{width:21px;height:21px}
  .hs div{padding:9px 10px;border-radius:13px}.hs b{font-size:20px}.hs small{font-size:10.5px}
  section{padding:15px 14px;border-radius:17px}
@@ -1358,8 +1353,7 @@ function updNote(){const f=$('fr'),ref=META.checked_at||META.updated_at||(UPD&&U
  if(!SECS.length){f.className='fresh';f.lastChild.textContent='جارٍ تحميل الشعب…';$('upd').textContent='';return}
  const h=(Date.now()-new Date(ref))/36e5,c=isNaN(h)?'':h<=36?'ok':h<=120?'warn':'old';
  const st=$('stale');if(st){const dd=h/24;st.hidden=!(dd>=14);if(dd>=14)st.innerHTML=`<b>الشعب المعروضة قد تكون من فصل سابق</b>آخر فحص لها ${ago(ref)}${META.term?' ('+termTxt(META.term)+')':''} ولم تُحدَّث بعده. خطتك ومتطلباتها صحيحة دائماً، لكن الشعب وأوقاتها ربما تغيّرت.<span class="st-a"><button type="button" class="p" data-upg>حدّث الشعب من جهازك</button><small>يتطلب حاسوباً · دقيقة واحدة</small></span>`}
- const w=META.src=='local'&&c!='old'?'الشعب من جهازك':c=='old'?'قد تكون الشعب قديمة':'الشعب محدّثة';f.className='fresh '+c;f.title=w+(isNaN(h)?'':' · '+ago(ref));
- f.lastChild.innerHTML=isNaN(h)?w:(c=='old'?w+' · ':'<span class="frw">'+w+' · </span>')+ago(ref);
+ f.className='fresh '+c;f.lastChild.textContent=(META.src=='local'&&c!='old'?'الشعب من جهازك':c=='old'?'قد تكون الشعب قديمة':'الشعب محدّثة')+(isNaN(h)?'':' · '+ago(ref));
  $('upd').innerHTML=[META.term?termTxt(META.term):'',updTxt(),META.checked_at?'آخر فحص '+ago(META.checked_at):'',SECS.length+' شعبة',META.src=='local'?'من جهازك':''].filter(Boolean).join(' · ')+' · <button type="button" class="lnk" data-upg>حدّثها من جهازك</button>'}
 function syncSx(){document.querySelectorAll('[data-sx]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sx==(S.sx||'11')))}
 try{localStorage.removeItem('cheSecs')}catch(e){}

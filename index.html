@@ -118,10 +118,11 @@ b,strong{font-weight:600}
 #th svg,#hlp svg{width:16px;height:16px}
 #hlp svg{width:19px;height:19px}
 
-/* التخصص وحالة الشعب في سطر واحد: القائمة تأخذ الباقي، ولا تنزل لسطر جديد إلا إن ضاق عن 7em */
+/* التخصص وحالة الشعب في سطر واحد: القائمة تأخذ الباقي بحد أقصى 17em (لا تمتد على الشاشات الواسعة)، والشارة في الطرف الآخر، ولا تنزل لسطر جديد إلا إن ضاق عن 7em */
 .hmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;min-width:0;container-type:inline-size}
 .hmeta select{flex:1 1 7em;min-width:0;text-overflow:ellipsis}
-.hmeta .fresh{flex:0 0 auto}
+.hero .hmeta select{max-width:17em}
+.hmeta .fresh{flex:0 0 auto;margin-inline-start:auto}
 @container (max-width:315px){.fresh .frw{display:none}}
 .hero select{font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:0 34px 0 14px;max-width:100%;
  color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:13px;

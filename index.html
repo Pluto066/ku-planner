@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* على الهاتف يُعرض الموقع بمقاس 90%: عنوان في سطر واحد ومساحة أكثر للمحتوى */try{if(Math.min(screen.width,screen.height)<600)document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=0.9, minimum-scale=0.9, viewport-fit=cover'}catch(e){}</script>
 <title>مخطط التسجيل الذكي</title><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="icon" type="image/png" sizes="512x512" href="icon-512.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1e4a3a">
 <link rel="manifest" href="manifest.json">
@@ -76,8 +75,7 @@
 
 /* ===== 2) الأساس ===== */
 *,*::before,*::after{box-sizing:border-box}
-/* touch-action:manipulation يلغي انتظار المتصفح (≈300ms) ليعرف هل النقرة مزدوجة للتكبير، ويُبقي تكبير الإصبعين */
-html{height:100%;scroll-behavior:smooth;touch-action:manipulation}
+html{height:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.75 var(--f);
  -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
@@ -135,10 +133,9 @@ b,strong{font-weight:600}
 .fresh{display:inline-flex;align-items:center;gap:7px;padding:0 13px;min-height:34px;border-radius:999px;
  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);font-size:12.5px;white-space:nowrap;max-width:100%}
 .fresh i{flex:none;width:8px;height:8px;border-radius:50%;background:#cbd5e1}
-.fresh.ok i{background:#4ade80;position:relative}
-.fresh.ok i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#4ade80;opacity:0;animation:pulse 2.4s 3}
+.fresh.ok i{background:#4ade80;animation:pulse 2.4s infinite}
 .fresh.warn i{background:#fbbf24}.fresh.old i{background:#f87171}
-@keyframes pulse{0%{transform:scale(1);opacity:.75}70%,100%{transform:scale(2.75);opacity:0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.75)}70%,100%{box-shadow:0 0 0 7px rgba(74,222,128,0)}}
 
 .hs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
 .hs div{padding:10px 13px;border-radius:16px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.14);
@@ -152,7 +149,7 @@ b,strong{font-weight:600}
 .hb i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#e8c173,#f0d79c);
  transition:width .9s var(--ez);position:relative;overflow:hidden}
 .hb i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 50%,transparent 80%);
- transform:translateX(-100%);animation:shine 3.4s 1s 2}
+ transform:translateX(-100%);animation:shine 3.4s 1s infinite}
 @keyframes shine{0%{transform:translateX(-100%)}55%,100%{transform:translateX(220%)}}
 @keyframes heroIn{from{opacity:0;transform:translateY(-10px)}}
 @keyframes tileIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
@@ -160,7 +157,7 @@ b,strong{font-weight:600}
 /* ===== 4) شريط التبويب ===== */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:4px;
  margin:0 0 14px;padding:6px;border-radius:18px;
- background:color-mix(in srgb,var(--sf) 97%,transparent);
+ background:color-mix(in srgb,var(--sf) 80%,transparent);backdrop-filter:blur(14px) saturate(1.6);
  border:1px solid var(--ln);box-shadow:var(--sh1)}
 .nav button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
  min-height:52px;padding:4px 2px;font:inherit;font-size:12.5px;font-weight:600;color:var(--mu);
@@ -181,8 +178,11 @@ b,strong{font-weight:600}
 /* ===== 5) الأقسام ===== */
 section{position:relative;margin-bottom:14px;padding:18px;border-radius:var(--r);
  background:var(--sf);border:1px solid var(--ln);box-shadow:var(--sh1)}
-section[data-tb]{animation:secIn .16s ease-out both}
-@keyframes secIn{from{opacity:0}}
+section[data-tb]{animation:secIn .42s var(--ez) both}
+main>section:nth-of-type(2){animation-delay:.05s}
+main>section:nth-of-type(3){animation-delay:.1s}
+main>section:nth-of-type(4){animation-delay:.15s}
+@keyframes secIn{from{opacity:0;transform:translateY(10px)}}
 section:not(#out) h2{counter-increment:s;display:flex;align-items:center;gap:11px}
 section:not(#out) h2::before{content:counter(s,arabic-indic);flex:none;width:28px;height:28px;border-radius:9px;
  display:grid;place-items:center;font-size:14px;font-weight:700;
@@ -282,12 +282,24 @@ summary::after{content:"";flex:none;width:18px;height:18px;background:var(--mu);
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
 summary:hover::after{background:var(--ac)}
 details[open]>summary::after{transform:rotate(180deg)}
+details.closing>summary::after{transform:none!important}
 .pb{flex:none;width:58px;height:6px;border-radius:9px;background:var(--ln);overflow:hidden}
 .pb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--ac),var(--acl));transition:width .5s var(--ez)}
 details>button[data-all],details>button[data-sall]{margin-bottom:4px;min-height:34px;padding:3px 14px;font-size:13px;border-radius:999px}
 
-/* القوائم الطويلة: لا يُرسم من البطاقات إلا ما يظهر على الشاشة */
-#lv>details,#bl>details{content-visibility:auto;contain-intrinsic-size:auto 58px}
+/* حركة فتح البطاقات (مع الدالة tg) */
+details.ani .sr{animation:rowIn .36s var(--sp) both}
+details.ani .sr:nth-child(2){animation-delay:.045s}
+details.ani .sr:nth-child(3){animation-delay:.09s}
+details.ani .sr:nth-child(4){animation-delay:.135s}
+details.ani .sr:nth-child(5){animation-delay:.18s}
+details.ani .sr:nth-child(n+6){animation-delay:.22s}
+details.ani .g label{animation:rowIn .34s var(--sp) both}
+details.ani .g label:nth-child(2){animation-delay:.03s}
+details.ani .g label:nth-child(3){animation-delay:.06s}
+details.ani .g label:nth-child(4){animation-delay:.09s}
+details.ani .g label:nth-child(n+5){animation-delay:.12s}
+@keyframes rowIn{from{opacity:0;transform:translateY(-7px)}}
 
 .msg{position:relative;margin:8px 0;padding:11px 14px 11px 14px;border-radius:var(--r2);font-size:14px;line-height:1.65;
  background:var(--wrb);color:var(--ink);border:1px solid color-mix(in srgb,var(--wr) 22%,transparent);
@@ -421,8 +433,8 @@ td select{margin-top:5px;max-width:100%;font-size:13px;min-height:38px}
 #fb{position:fixed;z-index:25;inset-inline:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));
  max-width:520px;margin-inline:auto;display:flex;align-items:center;gap:14px;
  padding:12px 18px;border-radius:18px;border:1px solid var(--ln);
- background:color-mix(in srgb,var(--sf) 98%,transparent);
- box-shadow:var(--sh2);animation:dockIn .3s var(--sp) both}
+ background:color-mix(in srgb,var(--sf) 86%,transparent);backdrop-filter:blur(14px) saturate(1.6);
+ box-shadow:var(--sh2);animation:dockIn .45s var(--sp) both}
 #fb[data-t="1"]{display:none}
 @keyframes dockIn{from{opacity:0;transform:translateY(18px)}}
 .fbt{white-space:nowrap;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
@@ -435,7 +447,7 @@ td select{margin-top:5px;max-width:100%;font-size:13px;min-height:38px}
 #toast{position:fixed;z-index:95;inset-inline:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));
  max-width:520px;margin-inline:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;
  padding:13px 17px;border-radius:16px;font-size:14px;line-height:1.6;
- color:#fff;background:rgba(20,34,27,.96);box-shadow:var(--sh3);
+ color:#fff;background:rgba(20,34,27,.94);backdrop-filter:blur(10px);box-shadow:var(--sh3);
  opacity:0;transform:translateY(16px) scale(.97);pointer-events:none;
  transition:opacity .25s,transform .35s var(--sp)}
 #toast.on{opacity:1;transform:none;pointer-events:auto}
@@ -1318,7 +1330,7 @@ function r3(){
   return `<details><summary>${lvn(v)}</summary><button data-sall="${v}">تحديد كل المستوى</button><div class="g">${cs.map(c=>`<label><input type="checkbox" data-s="${c.n}"${SEL.has(c.n)?' checked':''}><span>${c.a} <small>${c.n} · ${c.u}س</small></span></label>`).join('')}</div></details>`}).join('')+'</fieldset>';upd();applyF()}
 
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
- if(d.d){t.checked?D.add(d.d):D.delete(d.d);save();r1Lite(d.d)}
+ if(d.d){t.checked?D.add(d.d):D.delete(d.d);save();r1Keep()}
  else if(d.o){S.ov=S.ov.filter(x=>x!=d.o);t.checked&&S.ov.push(d.o);save();ovCount()}
  else if(d.s){const cap=+S.cap,c=BY[d.s];const used=C.filter(x=>SEL.has(x.n)).reduce((a,x)=>a+x.u,0);
   if(t.checked){if(used+c.u>cap){t.checked=false;$('err').innerHTML=note(`لا يمكن إضافة ${c.a}: يتجاوز الساعات المتاحة (${cap}).`,1);return}SEL.add(d.s)}else SEL.delete(d.s);$('err').innerHTML='';r3Keep()}
@@ -1329,21 +1341,13 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
 function go(t,q){document.querySelectorAll('section[data-tb]').forEach(s=>s.classList.toggle('off',s.dataset.tb!=t));document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.go==t));$('fb').dataset.t=t;$('stale').dataset.t=t;if(t==4)brRender();if(!q)toTop()}
 function toTop(){const n=$('tabs'),s=[...document.querySelectorAll('#stale:not([hidden]):not([data-t="1"]),#imp:not([hidden]),section[data-tb]:not(.off)')].find(e=>e.offsetParent);
  if(!n||!s)return;let y=0;for(let e=s;e;e=e.offsetParent)y+=e.offsetTop;
- y=Math.max(0,y-n.offsetHeight-10);if(window.scrollY<=y+3)return;/* نرفع الصفحة فقط إن كان المستخدم نازلاً تحت بداية التبويب، ولا ننزلها أبداً */
- const h=document.documentElement;h.style.scrollBehavior='auto';window.scrollTo(0,y);h.style.scrollBehavior=''}
+ y=Math.max(0,y-n.offsetHeight-10);if(Math.abs(window.scrollY-y)<3)return;
+ window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 function hero(u){$('hs1').textContent=D.size;$('hs2').textContent=u;$('hs3').textContent=Math.max(0,TOT-u);$('hbar').style.width=Math.min(100,u/TOT*100)+'%'}
 function upd(){const cap=+S.cap,o=$('out'),u=(R&&!o.hidden)?R.reduce((a,x)=>a+x.c.u,0):C.filter(c=>SEL.has(c.n)).reduce((a,c)=>a+c.u,0);$('fb').hidden=!cap;$('fu').textContent=u;$('fc').textContent=cap;$('ff').style.width=Math.min(100,u/(cap||1)*100)+'%'}
 /* إعادة الرسم تستبدل العناصر، فنعيد التركيز إلى نظيره كي لا يضيع موضع لوحة المفاتيح */
 const fkey=w=>{const a=document.activeElement;if(!a||!w.contains(a))return null;for(const k of['d','all','ci','s','sall'])if(a.dataset[k]!=null)return`[data-${k}="${a.dataset[k]}"]`;return null};
 const frest=(w,k)=>{if(!k)return;const e=w.querySelector(k);e&&e.focus({preventScroll:true})};
-/* تأشير مادة واحدة: نحدّث عدّاد مستواها وشريطه وزرّه فقط، والباقي كما في r1 (أسرع بكثير على الهاتف) */
-function r1Lite(code){const c=BY[code],w=$('lv'),i=c?lvls.indexOf(c.v):-1,dt=i<0?null:w.children[i];
- const sm=dt&&dt.querySelector(':scope>summary>small'),pb=dt&&dt.querySelector(':scope>summary .pb>i'),ba=dt&&dt.querySelector(':scope>button[data-all]');
- if(PEM||!sm||!pb||!ba||w.children.length!=lvls.length)return r1Keep();
- const cs=C.filter(x=>x.v==c.v),n=cs.filter(x=>D.has(x.n)).length;
- sm.textContent=`${n}/${cs.length}`;pb.style.width=n/cs.length*100+'%';ba.textContent=n==cs.length?'إلغاء الكل':'تحديد كل المستوى';
- const u=C.filter(x=>D.has(x.n)).reduce((a,x)=>a+x.u,0);$('dn').textContent=`(${D.size} مادة، ${u} ساعة)`;hero(u);
- DONEU=u;ovLock();rOv();r3()}
 function r1Keep(){const w=$('lv'),k=fkey(w),o=[...w.querySelectorAll('details')].map(x=>x.open);r1();w.querySelectorAll('details').forEach((x,i)=>x.open=o[i]);frest(w,k)}
 let META={};const termTxt=t=>{const k={'10':'الأول','20':'الثاني','30':'الصيفي'}[String(t).slice(4,6)];return k?'الفصل '+k+' '+String(t).slice(0,4)+'هـ':''};
 const dfmt=(t,o)=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('ar-u-ca-gregory',o)};
@@ -1660,11 +1664,19 @@ document.addEventListener('input',e=>e.target.dataset.q!==undefined&&applyF());
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 function fillRows(d){if(d.dataset.bn&&!d.querySelector('.sr')){const b=d.querySelector('.bsx');if(b)b.innerHTML=brows(BRV[d.dataset.bn]||[])}}
 function tg(d){
- if(d._an){d._an.cancel();d._an=null}
- const want=!d.open;if(want)fillRows(d);d.open=want;
- if(!want||RM.matches||!d.animate)return;
- const a=[...d.children].filter(x=>x.tagName!='SUMMARY').map(x=>x.animate({opacity:[0,1]},{duration:150,easing:'ease-out'}));
- d._an={cancel:()=>a.forEach(x=>x.cancel())};if(a[0])a[0].onfinish=()=>{d._an=null}
+ if(d._an){d._an.cancel();d._an=null;d.style.overflow='';d.classList.remove('ani','closing')}
+ const want=!d.open;
+ if(RM.matches||!d.animate){if(want)fillRows(d);d.open=want;return}
+ const h0=d.offsetHeight;d.style.overflow='hidden';
+ if(want){
+  fillRows(d);d.open=true;const h1=d.offsetHeight;d.classList.add('ani');
+  const a=d.animate({height:[h0+'px',h1+'px']},{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});d._an=a;
+  a.onfinish=()=>{d._an=null;d.style.overflow='';d.classList.remove('ani')}
+ }else{
+  d.open=false;const h1=d.offsetHeight;d.open=true;d.classList.add('closing');
+  const a=d.animate({height:[h0+'px',h1+'px']},{duration:240,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});d._an=a;
+  a.onfinish=()=>{d.open=false;d.classList.remove('closing');d.style.overflow='';a.cancel();d._an=null}
+ }
 }
 document.addEventListener('click',e=>{
  const t=e.target;if(!t.closest||t.closest('.why'))return;
@@ -1721,10 +1733,10 @@ addEventListener('resize',()=>{if(anc)place()});
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 /* عدّاد متحرك للأرقام */
 function num(el,to){
- const from=+el.dataset.v||0,id=el._n=(el._n||0)+1;el.dataset.v=to;
- if(RM.matches||Math.abs(to-from)<6||!el.animate){el.textContent=to;return}
- const t0=performance.now(),d=360,ez=t=>1-Math.pow(1-t,3);
- (function step(t){if(el._n!==id)return;const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(from+(to-from)*ez(k));if(k<1)requestAnimationFrame(step)})(t0);
+ const from=+el.dataset.v||0;el.dataset.v=to;
+ if(RM.matches||from===to||!el.animate){el.textContent=to;return}
+ const t0=performance.now(),d=520,ez=t=>1-Math.pow(1-t,3);
+ (function step(t){const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(from+(to-from)*ez(k));if(k<1)requestAnimationFrame(step)})(t0);
 }
 /* بديل hero: نفس حساب الأصل + نسبة الاكتمال وعدّاد */
 hero=function(u){

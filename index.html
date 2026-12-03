@@ -1329,7 +1329,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
 function go(t,q){document.querySelectorAll('section[data-tb]').forEach(s=>s.classList.toggle('off',s.dataset.tb!=t));document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.go==t));$('fb').dataset.t=t;$('stale').dataset.t=t;if(t==4)brRender();if(!q)toTop()}
 function toTop(){const n=$('tabs'),s=[...document.querySelectorAll('#stale:not([hidden]):not([data-t="1"]),#imp:not([hidden]),section[data-tb]:not(.off)')].find(e=>e.offsetParent);
  if(!n||!s)return;let y=0;for(let e=s;e;e=e.offsetParent)y+=e.offsetTop;
- y=Math.max(0,y-n.offsetHeight-10);if(Math.abs(window.scrollY-y)<3)return;
+ y=Math.max(0,y-n.offsetHeight-10);if(window.scrollY<=y+3)return;/* نرفع الصفحة فقط إن كان المستخدم نازلاً تحت بداية التبويب، ولا ننزلها أبداً */
  const h=document.documentElement;h.style.scrollBehavior='auto';window.scrollTo(0,y);h.style.scrollBehavior=''}
 function hero(u){$('hs1').textContent=D.size;$('hs2').textContent=u;$('hs3').textContent=Math.max(0,TOT-u);$('hbar').style.width=Math.min(100,u/TOT*100)+'%'}
 function upd(){const cap=+S.cap,o=$('out'),u=(R&&!o.hidden)?R.reduce((a,x)=>a+x.c.u,0):C.filter(c=>SEL.has(c.n)).reduce((a,c)=>a+c.u,0);$('fb').hidden=!cap;$('fu').textContent=u;$('fc').textContent=cap;$('ff').style.width=Math.min(100,u/(cap||1)*100)+'%'}

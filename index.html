@@ -1536,7 +1536,7 @@ function setSx(x){if(x==(S.sx||'11'))return;S.sx=x;save();syncSx();
    toast(`أُزيلت ${n==1?'مادة واحدة':n==2?'مادتان':n<11?n+' مواد':n+' مادة'} من جدولك لأن شعبها ليست ضمن ${x=='11'?'شعب الطلاب':'شعب الطالبات'}`,1)}}
  BDIRTY=1;if(TAB()==4)brRender()}
 let BUILT=0;
-async function run(){const g=$('go');if(g.disabled)return;g.disabled=true;g.classList.add('ld');g.querySelector('.gt').textContent='أبني جدولك';const t=performance.now();
+async function run(){const g=$('go');if(g.disabled)return;g.disabled=true;$('toast').classList.remove('on');g.classList.add('ld');g.querySelector('.gt').textContent='أبني جدولك';const t=performance.now();
  await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,60)));BUILT=1;POS[3]=0;
  try{await run0();const e=$('err').firstElementChild;if(e)an(e,[{transform:'translateY(10px)',opacity:0},{transform:'none',opacity:1}],260)}finally{BUILT=0;g.disabled=false;g.classList.remove('ld');g.querySelector('.gt').textContent='ابنِ الجدول'}}
 

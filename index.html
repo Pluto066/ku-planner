@@ -191,7 +191,7 @@ h1{font-size:15.5px;font-weight:700;line-height:1.4;white-space:nowrap}
 .wkd{display:grid;grid-template-columns:repeat(5,1fr);margin:8px 0 4px;padding-inline-start:var(--gut)}
 .wkd span{text-align:center;font-size:11.5px;font-weight:600;line-height:1.7}
 .wkd span.fr{color:var(--bm);font-weight:400}
-.wkg{position:relative;height:clamp(calc(var(--H,9)*38px),calc(100vh - 348px),calc(var(--H,9)*54px));height:clamp(calc(var(--H,9)*38px),calc(100dvh - 348px),calc(var(--H,9)*54px))}
+.wkg{position:relative;height:clamp(calc(var(--H,9)*38px),calc(100vh - 348px),calc(var(--H,9)*54px));height:clamp(calc(var(--H,9)*38px),calc(100svh - 348px),calc(var(--H,9)*54px))}
 .wkl{position:absolute;inset:0}
 .wkl i{position:absolute;inset-inline:var(--gut) 0;height:1px;background:var(--bl)}
 .wkl b{position:absolute;inset-inline-start:0;width:calc(var(--gut) - 6px);transform:translateY(-50%);text-align:center;font-size:10.5px;font-weight:400;line-height:1;color:var(--bm)}
@@ -558,7 +558,7 @@ body[data-tab="1"] #stale{display:none}
  .wkl b{font-size:12px}.wkl b::after{content:":00"}
  .wkd span{font-size:13.5px}
  .ev{padding:5px 8px;font-size:12.5px;line-height:1.4;border-radius:8px}.ev.xs{padding-inline:6px}.ev small{font-size:11.5px;line-height:1.35}.ev small span{display:inline}
- .wkg{height:clamp(calc(var(--H,9)*40px),calc(100vh - 260px),calc(var(--H,9)*64px));height:clamp(calc(var(--H,9)*40px),calc(100dvh - 260px),calc(var(--H,9)*64px))}
+ .wkg{height:clamp(calc(var(--H,9)*40px),calc(100vh - 260px),calc(var(--H,9)*64px));height:clamp(calc(var(--H,9)*40px),calc(100svh - 260px),calc(var(--H,9)*64px))}
  .fcs{margin-inline:-24px;padding-inline:24px;flex-wrap:wrap}
  .bsr{margin-inline:-24px;padding-inline:24px;padding-top:18px}.page{--pt:0}
  body[data-tab="4"] .page{padding-top:0}
@@ -572,7 +572,7 @@ body[data-tab="1"] #stale{display:none}
  html{scrollbar-gutter:stable}
  .app{grid-template-columns:96px minmax(370px,1fr) minmax(480px,1.18fr);grid-template-rows:auto 1fr auto;max-width:1560px}
  #nts{grid-row:1}.page{grid-row:2}.ft{grid-row:3}
- .side,body[data-tab] .side{display:block;grid-column:3;grid-row:1/-1;position:sticky;top:0;height:100vh;height:100dvh;padding:16px 0 16px 16px}
+ .side,body[data-tab] .side{display:block;grid-column:3;grid-row:1/-1;position:sticky;top:0;height:100vh;height:100svh;padding:16px 0 16px 16px}
  .board{height:100%;margin:0;display:flex;flex-direction:column}
  body[data-tab="1"] .page,body[data-tab="3"] .page{padding-top:18px}
  .wkg{flex:1;height:auto;min-height:0}.wal{display:none}
@@ -591,14 +591,16 @@ body[data-tab="1"] #stale{display:none}
  .pmg .pc{flex:none;height:62px}
  @supports (height:1cqh){.pm{container-type:size}.pc,.pmg .pc{flex:none;height:clamp(26px,calc((100cqh - 24px)/var(--r,8) - 6px),86px)}}
  .pc:hover{transform:scale(1.03)}.pc:active{transform:scale(.97)}
- .pc span{position:relative;z-index:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--l,4);overflow:hidden;font-size:var(--fs,11.5px);line-height:1.35;color:var(--bi);transition:color .2s}
+ .pc span{position:relative;z-index:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--l,4);overflow:hidden;font-size:var(--fs,11.5px);line-height:1.35;color:var(--bi);padding-bottom:.22em;margin-bottom:-.22em;transition:color .2s}
  .pc[data-s=l] span{color:var(--bm)}.pc[data-s=d] span,.pc[data-s=r] span{color:var(--ki);font-weight:500}
  .pm.hv .pc{opacity:.28}.pm.hv .pc.me,.pm.hv .pc.pr,.pm.hv .pc.dp{opacity:1}
  .pc.pr{box-shadow:0 0 0 3px #fff}.pc.dp{box-shadow:0 0 0 3px var(--k2)}.pc.me{box-shadow:0 0 0 3px var(--gold)}
  .lgn{min-height:42px;align-content:center;font-size:13px;margin-top:10px}
 }
-@media(min-width:1080px) and (max-height:760px){
- .pmap .pm{margin-top:10px}.pc{padding:4px 5px}.pc span{line-height:1.25}.lgn{min-height:24px;margin-top:6px;font-size:12px}
+/* شريط المتصفح يختفي مع التمرير: ارتفاع السبورة من مقاس الشاشة والشريط ظاهر (svh)، فلا يتحرك شيء */
+#svh{position:fixed;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
+@media(min-width:1080px){
+ .low .pmap .pm{margin-top:10px}.low .pc{padding:4px 5px}.low .pc span{line-height:1.25}.low .lgn{min-height:24px;margin-top:6px;font-size:12px}
 }
 @media(min-width:1280px){
  .app{grid-template-columns:232px minmax(400px,1fr) minmax(560px,1.28fr)}
@@ -712,6 +714,7 @@ body[data-tab="1"] #stale{display:none}
 .m-rg{margin:6px 0}.m-rg span{display:flex;align-items:center;gap:12px;padding:4px 12px;font-size:13px;color:var(--ink2);transition:opacity .25s}.m-rg b{font-size:16px;color:var(--ink);letter-spacing:.03em}.m-rg em{flex:1;font-style:normal}.m-rg .i{width:17px;height:17px;color:var(--mu)}.m-rg .on{opacity:.55}.m-rg .on .i{color:var(--ok);stroke-width:2.8}
 </style>
 </head><body data-tab="1">
+<i id="svh" aria-hidden="true"></i>
 <svg hidden aria-hidden="true"><defs>
 <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3" y="3.5" width="5" height="5" rx="1.4"/><rect x="3" y="15.5" width="5" height="5" rx="1.4"/><path d="M12 6h9M12 18h9M3.5 12h.01M12 12h9" /></symbol>
 <symbol id="i-build" viewBox="0 0 24 24"><path d="M5 20v-5M5 10V4M12 20v-8M12 7V4M19 20v-4M19 11V4M2.5 14.5h5M9.5 7.2h5M16.5 15.5h5"/></symbol>
@@ -1516,7 +1519,7 @@ function planBuild(){const L=$('lv'),first=!L.children.length,op=new Set([...L.c
 /* على الشاشات الواسعة: خط واحد لمعظم المربعات، وأصغر قليلاً لما فيه كلمة طويلة جداً */
 /* شاشة قصيرة (لابتوب أو آيباد بالعرض): سطور أقرب ليظهر الاسم كاملاً */
 const LOWH=760;let FMS='';
-function fitMap(ro){const p=$('pm');if(!WIDE.matches||!vis(p))return;const sz=p.clientWidth+'x'+p.clientHeight;if(ro&&sz==FMS)return;FMS=sz;const lo=innerHeight<=LOWH,lh=lo?1.25:1.35;
+function fitMap(ro){const p=$('pm'),lo=($('svh').offsetHeight||innerHeight)<=LOWH;document.documentElement.classList.toggle('low',lo);if(!WIDE.matches||!vis(p))return;const sz=p.clientWidth+'x'+p.clientHeight;if(ro&&sz==FMS)return;FMS=sz;const lh=lo?1.25:1.35;
  const a=[...p.querySelectorAll('.pc')].map(e=>[e.firstChild,(e.clientWidth-(lo?10:12))/mmax(e.firstChild.textContent),e.clientHeight-(lo?7:10)]),q=a.map(x=>x[1]).sort((x,y)=>x-y),H=a.length?a[0][2]:60,nl=[4,3].find(k=>H/(k*lh)>=9.6),u=Math.max(9.5,Math.min(12,nl?H/(nl*lh+.03):12,q[Math.floor(q.length*.06)]));
  a.forEach(([s,f,h])=>{const z=Math.max(8,Math.min(u,f));sv(s,'--fs',z.toFixed(2)+'px');sv(s,'--l',Math.max(1,Math.floor(h/(z*lh))))})}
 const lackT=A=>{const m=avm(A);return m.length?'تحتاج '+BY[m[0]].a+(m.length==2?' وأخرى':m.length>2?' و'+(m.length-1)+' غيرها':''):'مقفلة'};
